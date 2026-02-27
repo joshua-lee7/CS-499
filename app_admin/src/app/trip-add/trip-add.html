@@ -1,0 +1,52 @@
+<h2>Add Trip</h2>
+
+<div *ngIf="errorMsg" class="alert alert-danger">{{ errorMsg }}</div>
+
+<form #f="ngForm" (ngSubmit)="submit(f)" class="row g-3">
+  <div class="col-md-4">
+    <label class="form-label">Code</label>
+    <input class="form-control" name="code" [(ngModel)]="model.code" required />
+  </div>
+
+  <div class="col-md-8">
+    <label class="form-label">Name</label>
+    <input class="form-control" name="name" [(ngModel)]="model.name" required />
+  </div>
+
+  <div class="col-md-6">
+    <label class="form-label">Length</label>
+    <input class="form-control" name="length" [(ngModel)]="model.length" required />
+  </div>
+
+  <div class="col-md-6">
+    <label class="form-label">Start</label>
+    <input class="form-control" name="start" [(ngModel)]="model.start" required />
+  </div>
+
+  <div class="col-md-6">
+    <label class="form-label">Resort</label>
+    <input class="form-control" name="resort" [(ngModel)]="model.resort" required />
+  </div>
+
+  <div class="col-md-6">
+    <label class="form-label">Per Person</label>
+    <input class="form-control" name="perPerson" [(ngModel)]="model.perPerson" required />
+  </div>
+
+  <div class="col-12">
+    <label class="form-label">Image URL</label>
+    <input class="form-control" name="image" [(ngModel)]="model.image" required />
+  </div>
+
+  <div class="col-12">
+    <label class="form-label">Description (HTML ok)</label>
+    <textarea class="form-control" rows="4" name="description" [(ngModel)]="model.description" required></textarea>
+  </div>
+
+  <div class="col-12 d-flex gap-2">
+    <button class="btn btn-primary" type="submit" [disabled]="saving || f.invalid">
+      {{ saving ? 'Saving...' : 'Save' }}
+    </button>
+    <a class="btn btn-outline-secondary" routerLink="/trips">Cancel</a>
+  </div>
+</form>

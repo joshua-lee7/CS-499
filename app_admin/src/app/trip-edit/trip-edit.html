@@ -1,0 +1,55 @@
+<h2>Edit Trip</h2>
+
+<div *ngIf="loading" class="alert alert-info">Loading...</div>
+<div *ngIf="errorMsg" class="alert alert-danger">{{ errorMsg }}</div>
+
+<form *ngIf="!loading && trip" #f="ngForm" (ngSubmit)="save()" novalidate>
+  <div class="mb-3">
+    <label class="form-label">Code</label>
+    <input class="form-control" name="code" [(ngModel)]="trip.code" readonly />
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Name</label>
+    <input class="form-control" name="name" [(ngModel)]="trip.name" required />
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Length</label>
+    <input class="form-control" name="length" [(ngModel)]="trip.length" />
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Start</label>
+    <input class="form-control" name="start" [(ngModel)]="trip.start" />
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Resort</label>
+    <input class="form-control" name="resort" [(ngModel)]="trip.resort" />
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Per Person</label>
+    <input class="form-control" name="perPerson" [(ngModel)]="trip.perPerson" />
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Image</label>
+    <input class="form-control" name="image" [(ngModel)]="trip.image" />
+    <div class="form-text">Use a filename in /public/images like reef1.jpg</div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Description</label>
+    <textarea class="form-control" rows="5" name="description" [(ngModel)]="trip.description"></textarea>
+  </div>
+
+  <button class="btn btn-primary me-2" type="submit" [disabled]="saving || f.invalid">
+    {{ saving ? 'Saving...' : 'Save' }}
+  </button>
+
+  <button class="btn btn-secondary" type="button" (click)="cancel()" [disabled]="saving">
+    Cancel
+  </button>
+</form>

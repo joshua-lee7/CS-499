@@ -1,0 +1,20 @@
+<h2>Trips</h2>
+
+<div *ngIf="loading" class="alert alert-info">Loading...</div>
+<div *ngIf="errorMsg" class="alert alert-danger">{{ errorMsg }}</div>
+
+<div class="row g-3">
+  <div class="col-12 col-md-6 col-lg-4" *ngFor="let trip of trips">
+    <app-trip-card [trip]="trip"></app-trip-card>
+
+    <div class="d-flex gap-2 mt-2">
+      <a class="btn btn-outline-primary btn-sm"
+   [routerLink]="['/trips', trip.code, 'edit']">Edit</a>
+
+      <button class="btn btn-outline-danger btn-sm" (click)="deleteTrip(trip.code)">Delete</button>
+    </div>
+  </div>
+
+  <p>Trip listing template loaded</p>
+
+</div>

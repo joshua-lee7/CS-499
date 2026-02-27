@@ -1,0 +1,14 @@
+<div class="card h-100">
+  <img
+  class="card-img-top"
+  [src]="'assets/images/' + trip.image"
+  alt="Trip image"
+/>
+
+  <div class="card-body">
+    <h5 class="card-title">{{ trip.name }}</h5>
+    <div class="text-muted mb-2">{{ trip.resort }}</div>
+    <div class="mb-2">{{ trip.length }} — {{ trip.perPerson }} per person</div>
+    <div [innerHTML]="trip.description"></div>
+  </div>
+</div>

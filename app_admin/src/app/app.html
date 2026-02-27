@@ -1,0 +1,10 @@
+<nav class="navbar navbar-expand navbar-light bg-light px-3">
+  <a class="navbar-brand" routerLink="/trips">{{ title() }}</a>
+  <div class="ms-auto">
+    <a class="btn btn-primary" routerLink="/trips/add">Add Trip</a>
+  </div>
+</nav>
+
+<div class="container mt-3">
+  <router-outlet></router-outlet>
+</div>

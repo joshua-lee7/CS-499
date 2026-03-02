@@ -3,6 +3,56 @@
 <div *ngIf="loading" class="alert alert-info">Loading...</div>
 <div *ngIf="errorMsg" class="alert alert-danger">{{ errorMsg }}</div>
 
+<div class="card mb-3" *ngIf="!loading">
+  <div class="card-body">
+    <div class="row g-2">
+      <div class="col-12 col-md-4">
+        <label class="form-label mb-1">Search trips</label>
+        <input
+          class="form-control"
+          type="text"
+          placeholder="Name, code, or description"
+          [(ngModel)]="searchText"
+          (ngModelChange)="onCriteriaChanged()"
+        />
+      </div>
+
+      <div class="col-12 col-md-3">
+        <label class="form-label mb-1">Resort</label>
+        <select class="form-select" [(ngModel)]="selectedResort" (ngModelChange)="onCriteriaChanged()">
+          <option value="">All resorts</option>
+          <option *ngFor="let resort of resorts" [value]="resort">{{ resort }}</option>
+        </select>
+      </div>
+
+      <div class="col-12 col-md-2">
+        <label class="form-label mb-1">Max price</label>
+        <input
+          class="form-control"
+          type="text"
+          placeholder="e.g. 1200"
+          [(ngModel)]="maxPriceText"
+          (ngModelChange)="onCriteriaChanged()"
+        />
+      </div>
+
+      <div class="col-12 col-md-3">
+        <label class="form-label mb-1">Sort by</label>
+        <select class="form-select" [(ngModel)]="sortBy" (ngModelChange)="onCriteriaChanged()">
+          <option value="startAsc">Start date (soonest)</option>
+          <option value="startDesc">Start date (latest)</option>
+          <option value="priceAsc">Price (low to high)</option>
+          <option value="priceDesc">Price (high to low)</option>
+          <option value="nameAsc">Name (A-Z)</option>
+          <option value="nameDesc">Name (Z-A)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p class="text-muted" *ngIf="!loading">Showing {{ trips.length }} of {{ allTrips.length }} trips</p>
+
 <div class="row g-3">
   <div class="col-12 col-md-6 col-lg-4" *ngFor="let trip of trips">
     <app-trip-card [trip]="trip"></app-trip-card>

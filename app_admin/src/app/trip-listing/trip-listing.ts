@@ -23,7 +23,6 @@ export class TripListing implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    console.log('TripListing ngOnInit fired');
     this.loadTrips();
   }
 
@@ -34,7 +33,6 @@ export class TripListing implements OnInit {
 
     this.tripData.getTrips().subscribe({
       next: (data) => {
-        console.log('getTrips success', data);
         this.trips = Array.isArray(data) ? data : [];
         this.loading = false;
 

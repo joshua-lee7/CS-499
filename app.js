@@ -1,5 +1,5 @@
-// app.js
 const path = require('path');
+const createError = require('http-errors');
 const express = require('express');
 const hbs = require('hbs');
 
@@ -28,5 +28,25 @@ app.use(express.static(path.join(__dirname, 'public')));
 // routes
 app.use('/', routes);
 app.use('/api', apiRoutes);
+
+// Enhancement 1: centralized 404 handling for unmatched routes.
+app.use((req, res, next) => {
+  next(createError(404, `Not Found: ${req.originalUrl}`));
+});
+
+// Enhancement 1: single error responder keeps failures consistent.
+app.use((err, req, res, next) => {
+  const status = err.status || 500;
+  if (req.originalUrl.startsWith('/api')) {
+    return res.status(status).json({
+      message: err.message || 'Server error'
+    });
+  }
+  res.status(status);
+  return res.render('error', {
+    message: err.message || 'Server error',
+    error: process.env.NODE_ENV === 'development' ? err : {}
+  });
+});
 
 module.exports = app;

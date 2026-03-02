@@ -3,9 +3,9 @@ const express = require('express');
 const router = express.Router();
 
 const ctrlMain = require('../controllers/main');
-const travelRouter = require('./travel');   // 👈 add this line
+const travelRouter = require('./travel');   
 
 router.get('/', ctrlMain.index);
-router.use('/travel', travelRouter);        // now travelRouter is defined
+router.use('/travel', travelRouter);       
 
 module.exports = router;
